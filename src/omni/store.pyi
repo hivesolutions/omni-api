@@ -12,6 +12,8 @@ class FunctionalUnit(Contactable):
     number_of_employees: int | None
 
 class FunctionalUnitDelta(ContactableDelta):
+    identifier_prefix: NotRequired[str]
+    identifier_number_digits: NotRequired[int]
     area: NotRequired[float | None]
     number_of_employees: NotRequired[int | None]
 
