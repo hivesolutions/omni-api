@@ -9,16 +9,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+*
+
+### Changed
+
+*
+
+### Fixed
+
+*
+
+## [0.16.0] - 2026-12-01
+
+### Added
+
 * Support for the warehouses, the places that hold stock without being stores, from their listing to their creation, update and delete - [#486](https://github.com/hivesolutions/omni/issues/486)
 
 ### Changed
 
 * Titles in the steps of the CI workflows
 * Users no longer described with their password hash, as Omni stops returning it - [hivesolutions/omni#453](https://github.com/hivesolutions/omni/issues/453)
-
-### Fixed
-
-*
 
 ## [0.15.0] - 2026-11-11
 
