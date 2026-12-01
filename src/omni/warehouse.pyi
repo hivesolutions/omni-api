@@ -8,8 +8,6 @@ class Warehouse(FunctionalUnit):
 
 class WarehouseDelta(FunctionalUnitDelta):
     warehouse_code: NotRequired[str | None]
-    identifier_prefix: NotRequired[str]
-    identifier_number_digits: NotRequired[int]
 
 class WarehousePayload(BaseDelta):
     warehouse: WarehouseDelta

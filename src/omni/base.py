@@ -98,7 +98,6 @@ SCOPE = (
     "base.user",
     "base.admin",
     "foundation.store.list",
-    "foundation.warehouse.list",
     "foundation.web.subscribe",
 )
 """ The list of permissions to be used to create the

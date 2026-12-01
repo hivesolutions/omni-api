@@ -88,9 +88,9 @@ from . import system_company
 from . import transfer
 from . import transfer_line
 from . import user
-from . import warehouse
 from . import util
 from . import value
+from . import warehouse
 from . import web
 from . import workflow_message
 from . import workflow_operation
