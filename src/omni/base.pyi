@@ -18,6 +18,7 @@ from .media import MediaAPI
 from .merchandise import MerchandiseAPI
 from .merchandise_rule import MerchandiseRuleAPI
 from .money_sale_slip import MoneySaleSlipAPI
+from .oauth_token import OauthTokenAPI
 from .purchase import PurchaseAPI
 from .receipt import ReceiptAPI
 from .repair import RepairAPI
@@ -93,6 +94,11 @@ OAuthScopeT = Literal[
     "foundation.media.show",
     "foundation.media.update",
     "foundation.media.delete",
+    "foundation.oauth_access_token.list",
+    "foundation.oauth_access_token.create",
+    "foundation.oauth_access_token.show",
+    "foundation.oauth_access_token.delete",
+    "foundation.oauth_access_token.regenerate",
     "foundation.role.list",
     "foundation.role.create",
     "foundation.role.show",
@@ -298,6 +304,7 @@ class API(
     EmployeeAPI,
     SubClassAPI,
     WarehouseAPI,
+    OauthTokenAPI,
     MerchandiseAPI,
     ConsignmentAPI,
     IdentifiableAPI,
