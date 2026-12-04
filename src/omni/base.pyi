@@ -4,6 +4,7 @@ from appier import OAuth2API
 
 from .brand import BrandAPI
 from .class_ import ClassAPI
+from .configuration import ConfigurationAPI
 from .consignment import ConsignmentAPI
 from .customer import CustomerAPI
 from .document import DocumentAPI
@@ -82,6 +83,7 @@ OAuthScopeT = Literal[
     "foundation.authentication_event.list.self",
     "foundation.authentication_event.show",
     "foundation.authentication_event.show.self",
+    "foundation.configuration.show",
     "foundation.employee.list",
     "foundation.employee.create",
     "foundation.employee.show",
@@ -310,6 +312,7 @@ class API(
     IdentifiableAPI,
     SaleSnapshotAPI,
     SupplierBillAPI,
+    ConfigurationAPI,
     SystemCompanyAPI,
     MoneySaleSlipAPI,
     InventoryCheckAPI,

@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-*
+* Support for the configuration of the instance, its feature flags and settings, with the secret values hidden - [#26](https://github.com/hivesolutions/omni-api/issues/26) [hivesolutions/omni#502](https://github.com/hivesolutions/omni/issues/502)
 
 ### Changed
 
