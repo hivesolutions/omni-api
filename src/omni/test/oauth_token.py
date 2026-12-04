@@ -210,7 +210,8 @@ class OauthTokenLiveTest(TestCase):
                 "acl_entries": [],
             }
             with self.assertRaises(OmniError) as context:
-                self.api.create_oauth_token(invalid)
+                refused = self.api.create_oauth_token(invalid)
+                self.api.delete_oauth_token(refused["object_id"])
             self.assertEqual(context.exception.name(), "ModelValidationError")
         finally:
             self.api.delete_oauth_token(created["object_id"])
