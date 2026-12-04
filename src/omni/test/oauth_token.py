@@ -156,40 +156,47 @@ class OauthTokenLiveTest(TestCase):
             "acl_entries": [{"name": "foundation.store.list", "value": AclValue.ALLOW}],
         }
         created = self.api.create_oauth_token(payload)
-        self.assertNotEqual(created["object_id"], None)
-        self.assertEqual(created["_class"], "OauthAccessToken")
-        self.assertEqual(created["name"], name)
-        self.assertEqual(created["scope"], "foundation.store.list")
-        self.assertNotEqual(created["expiration_date"], None)
-        self.assertEqual(created["status"], Status.ENABLED)
-        self.assertNotEqual(created["access_token"], None)
+        # deletes the token whatever the result of the checks, as a token
+        # left on the live instance would still start sessions
+        try:
+            self.assertNotEqual(created["object_id"], None)
+            self.assertEqual(created["_class"], "OauthAccessToken")
+            self.assertEqual(created["name"], name)
+            self.assertEqual(created["scope"], "foundation.store.list")
+            self.assertNotEqual(created["expiration_date"], None)
+            self.assertEqual(created["status"], Status.ENABLED)
+            self.assertNotEqual(created["access_token"], None)
 
-        full = self.api.get_oauth_token(created["object_id"])
-        self.assertEqual(full["object_id"], created["object_id"])
-        self.assertEqual(full["name"], name)
-        self.assertEqual("access_token" in full, False)
-        self.assertEqual(
-            [entry["name"] for entry in full.get("acl_entries", [])],
-            ["foundation.store.list"],
-        )
+            full = self.api.get_oauth_token(created["object_id"])
+            self.assertEqual(full["object_id"], created["object_id"])
+            self.assertEqual(full["name"], name)
+            self.assertEqual("access_token" in full, False)
+            self.assertNotEqual(full["_user"]["username"], None)
+            self.assertEqual(
+                [entry["name"] for entry in full.get("acl_entries", [])],
+                ["foundation.store.list"],
+            )
 
-        oauth_tokens = self.api.list_oauth_tokens(object={"find_s": name})
-        self.assertEqual(
-            [value["object_id"] for value in oauth_tokens], [full["object_id"]]
-        )
+            oauth_tokens = self.api.list_oauth_tokens(object={"find_s": name})
+            self.assertEqual(
+                [value["object_id"] for value in oauth_tokens], [full["object_id"]]
+            )
+            self.assertEqual(
+                oauth_tokens[0]["_user"]["username"], full["_user"]["username"]
+            )
 
-        regenerated = self.api.regenerate_oauth_token(created["object_id"])
-        self.assertEqual(regenerated["object_id"], created["object_id"])
-        self.assertNotEqual(regenerated["access_token"], created["access_token"])
+            regenerated = self.api.regenerate_oauth_token(created["object_id"])
+            self.assertEqual(regenerated["object_id"], created["object_id"])
+            self.assertNotEqual(regenerated["access_token"], created["access_token"])
 
-        invalid: OauthTokenPayload = {
-            "oauth_access_token": {"name": name},
-            "acl_entries": [],
-        }
-        with self.assertRaises(OmniError) as context:
-            self.api.create_oauth_token(invalid)
-        self.assertEqual(context.exception.name(), "ModelValidationError")
-
-        self.api.delete_oauth_token(created["object_id"])
+            invalid: OauthTokenPayload = {
+                "oauth_access_token": {"name": name},
+                "acl_entries": [],
+            }
+            with self.assertRaises(OmniError) as context:
+                self.api.create_oauth_token(invalid)
+            self.assertEqual(context.exception.name(), "ModelValidationError")
+        finally:
+            self.api.delete_oauth_token(created["object_id"])
         oauth_tokens = self.api.list_oauth_tokens(object={"find_s": name})
         self.assertEqual(oauth_tokens, [])
