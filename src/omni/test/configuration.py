@@ -132,13 +132,17 @@ class ConfigurationLiveTest(TestCase):
             self.assertEqual(flag["source"] in sources, True)
 
         # the value of a secret setting (eg: the key of a service or the
-        # salt of the passwords) is never returned, only its source
+        # salt of the passwords) is never returned, only its source, and
+        # the value of any other one is a string, whatever its type (eg:
+        # an int or a decimal), as the stub declares it
         self.assertNotEqual(len(settings), 0)
         for setting in settings.values():
             self.assertEqual(setting["type"] in types, True)
             self.assertEqual(setting["source"] in sources, True)
             if setting["secret"]:
                 self.assertEqual(setting["value"], None)
+            elif not setting["value"] == None:
+                self.assertEqual(isinstance(setting["value"], str), True)
         threshold = settings["invoice-threshold"]
         self.assertEqual(threshold["type"], ConfigurationSettingType.DECIMAL)
         self.assertEqual(threshold["secret"], False)
