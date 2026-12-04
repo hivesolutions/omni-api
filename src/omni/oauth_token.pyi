@@ -19,7 +19,7 @@ class OauthToken(Base):
     scope: str
     expiration_date: float | None
     acl_entries: NotRequired[Sequence[AclEntry]]
-    _user: NotRequired[BaseUser]
+    _user: BaseUser
 
 class OauthTokenRevealed(OauthToken):
     access_token: str
@@ -35,7 +35,7 @@ class OauthTokenAclEntry(TypedDict):
 class OauthTokenPayload(BaseDelta):
     oauth_access_token: OauthTokenDelta
     expiration: NotRequired[OauthTokenExpirationT]
-    expiration_date: NotRequired[int]
+    expiration_date: NotRequired[float]
     acl_entries: Sequence[OauthTokenAclEntry]
 
 class OauthTokenAPI(object):

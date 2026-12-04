@@ -60,14 +60,6 @@ class OauthTokenAPI(object):
         return contents
 
 
-class OauthTokenExpiration(object):
-    MONTH = "month"
-    QUARTER = "quarter"
-    YEAR = "year"
-    DATE = "date"
-    NEVER = "never"
-
-
 class OauthToken(dict):
     pass
 
@@ -86,3 +78,11 @@ class OauthTokenAclEntry(dict):
 
 class OauthTokenPayload(dict):
     pass
+
+
+class OauthTokenExpiration(object):
+    MONTH = "month"
+    QUARTER = "quarter"
+    YEAR = "year"
+    DATE = "date"
+    NEVER = "never"
