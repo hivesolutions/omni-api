@@ -56,6 +56,7 @@ from . import merchandise_rule
 from . import models
 from . import money_sale_slip
 from . import named
+from . import oauth_token
 from . import operation
 from . import payment
 from . import person
@@ -136,6 +137,16 @@ from .merchandise_rule import (
 )
 from .money_sale_slip import MoneySaleSlipAPI
 from .named import Named
+from .oauth_token import (
+    OauthTokenAPI,
+    OauthTokenExpiration,
+    OauthTokenAuthorized,
+    OauthToken,
+    OauthTokenRevealed,
+    OauthTokenDelta,
+    OauthTokenAclEntry,
+    OauthTokenPayload,
+)
 from .operation import OperationType
 from .payment import PaymentType, PaymentArea, PaymentState
 from .person import Gender

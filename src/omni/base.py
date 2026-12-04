@@ -63,6 +63,7 @@ from . import credit_note
 from . import sub_product
 from . import merchandise
 from . import consignment
+from . import oauth_token
 from . import identifiable
 from . import sale_snapshot
 from . import supplier_bill
@@ -138,6 +139,7 @@ class API(
     sub_product.SubProductAPI,
     merchandise.MerchandiseAPI,
     consignment.ConsignmentAPI,
+    oauth_token.OauthTokenAPI,
     identifiable.IdentifiableAPI,
     sale_snapshot.SaleSnapshotAPI,
     supplier_bill.SupplierBillAPI,
