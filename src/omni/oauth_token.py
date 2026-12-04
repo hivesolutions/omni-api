@@ -86,3 +86,8 @@ class OauthTokenExpiration(object):
     YEAR = "year"
     DATE = "date"
     NEVER = "never"
+
+
+class OauthTokenAuthorized(object):
+    UNAUTHORIZED = 1
+    AUTHORIZED = 2

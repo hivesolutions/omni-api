@@ -13,11 +13,21 @@ class OauthTokenExpiration:
     DATE: Literal["date"] = ...
     NEVER: Literal["never"] = ...
 
+OauthTokenAuthorizedT = Literal[1, 2]
+
+class OauthTokenAuthorized:
+    UNAUTHORIZED: Literal[1] = ...
+    AUTHORIZED: Literal[2] = ...
+
 class OauthToken(Base):
     name: str | None
     note: str | None
     scope: str
+    expires_in: int | None
     expiration_date: float | None
+    redirect_uri: str | None
+    authorized: OauthTokenAuthorizedT
+    authorization_code_date: float
     acl_entries: NotRequired[Sequence[AclEntry]]
     _user: BaseUser
 

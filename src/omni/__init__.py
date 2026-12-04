@@ -140,6 +140,7 @@ from .named import Named
 from .oauth_token import (
     OauthTokenAPI,
     OauthTokenExpiration,
+    OauthTokenAuthorized,
     OauthToken,
     OauthTokenRevealed,
     OauthTokenDelta,

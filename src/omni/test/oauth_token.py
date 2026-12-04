@@ -36,7 +36,14 @@ from unittest import TestCase
 from uuid import uuid4
 from typing import TYPE_CHECKING
 
-from omni import API, AclValue, OauthTokenExpiration, OmniError, Status
+from omni import (
+    API,
+    AclValue,
+    OauthTokenAuthorized,
+    OauthTokenExpiration,
+    OmniError,
+    Status,
+)
 from omni import oauth_token
 
 from .base import build_mock
@@ -119,6 +126,12 @@ class OauthTokenTest(TestCase):
             ["month", "quarter", "year", "date", "never"],
         )
 
+    def test_authorized(self) -> None:
+        self.assertEqual(
+            [OauthTokenAuthorized.UNAUTHORIZED, OauthTokenAuthorized.AUTHORIZED],
+            [1, 2],
+        )
+
     def test_markers(self) -> None:
         # every type the stub declares has a marker in the module and
         # nothing else does, so that a name the checker accepts from the
@@ -165,6 +178,7 @@ class OauthTokenLiveTest(TestCase):
             self.assertEqual(created["scope"], "foundation.store.list")
             self.assertNotEqual(created["expiration_date"], None)
             self.assertEqual(created["status"], Status.ENABLED)
+            self.assertEqual(created["authorized"], OauthTokenAuthorized.AUTHORIZED)
             self.assertNotEqual(created["access_token"], None)
 
             full = self.api.get_oauth_token(created["object_id"])
@@ -172,6 +186,8 @@ class OauthTokenLiveTest(TestCase):
             self.assertEqual(full["name"], name)
             self.assertEqual("access_token" in full, False)
             self.assertNotEqual(full["_user"]["username"], None)
+            self.assertEqual(full["redirect_uri"], None)
+            self.assertNotEqual(full["authorization_code_date"], None)
             self.assertEqual(
                 [entry["name"] for entry in full.get("acl_entries", [])],
                 ["foundation.store.list"],
