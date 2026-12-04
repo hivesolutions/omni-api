@@ -30,6 +30,7 @@ from . import base
 from . import brand
 from . import class_
 from . import company
+from . import configuration
 from . import consignment
 from . import consignment_line
 from . import consignment_out
@@ -100,6 +101,14 @@ from .models import *
 from .base import BASE_URL, API, Base, BaseDelta, Status, Flag
 from .brand import BrandAPI, Brand, BrandDelta, BrandPayload
 from .class_ import ClassAPI, Class, ClassDelta, ClassPayload
+from .configuration import (
+    ConfigurationAPI,
+    ConfigurationSource,
+    ConfigurationSettingType,
+    Configuration,
+    ConfigurationFlag,
+    ConfigurationSetting,
+)
 from .consignment import ConsignmentAPI, ConsignmentState
 from .consignment_out import ConsignmentOutAPI
 from .consignment_slip import ConsignmentSlipAPI
