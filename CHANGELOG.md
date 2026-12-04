@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-* Support for the OAuth tokens, from their listing to their generation, regeneration and delete - [#501](https://github.com/hivesolutions/omni/issues/501)
+*
 
 ### Changed
 
@@ -18,6 +18,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 *
+
+## [0.17.0] - 2026-12-04
+
+### Added
+
+* Support for the OAuth tokens, from their listing to their generation, regeneration and delete - [#501](https://github.com/hivesolutions/omni/issues/501)
 
 ## [0.16.0] - 2026-12-01
 
