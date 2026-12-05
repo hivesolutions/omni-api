@@ -14,6 +14,7 @@ Simple REST API wrapper for the Omni infra-structure.
 | **OMNI_REDIRECT_URL** | `str` | The URL to be used for redirection OAuth based workflow (defaults to `base,base.user,base.admin,foundation.store.list`). |
 | **OMNI_USERNAME**     | `str` | The username to be used on direct workflow (defaults to `None`).                                                         |
 | **OMNI_PASSWORD**     | `str` | The password to be used on direct workflow (defaults to `None`).                                                         |
+| **OMNI_ACCESS_TOKEN** | `str` | The access token to be used on token workflow, when no username and password are set (defaults to `None`).               |
 
 ## Usage
 
