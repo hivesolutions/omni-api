@@ -36,6 +36,7 @@ Note that the test suite requires Python 3.10+ (the tests make full use of the t
 - Python files use CRLF as the line ending.
 - The implementation should be done in Python 2.7+ and compatible with Python 3.13.
 - No type annotations should exist in the `.py` files and if they exist they should be isolated in the `.pyi` files.
+- The tests should import names with `from x import y` (eg: `from os import environ`), never whole modules with `import x`.
 - The style should respect the black formatting.
 - The implementation should be done in a way that is compatible with the existing codebase.
 - Prefer `not item in list` over `item not in list`.

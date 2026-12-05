@@ -29,9 +29,9 @@ __license__ = "Apache License, Version 2.0"
 """ The license for the module """
 
 from email.parser import BytesParser
-from typing import TYPE_CHECKING
 from unittest import TestCase
 from unittest.mock import MagicMock, patch
+from typing import TYPE_CHECKING
 
 from .base import build_api, build_mock
 

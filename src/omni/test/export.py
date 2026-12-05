@@ -28,8 +28,8 @@ __copyright__ = "Copyright (c) 2008-2024 Hive Solutions Lda."
 __license__ = "Apache License, Version 2.0"
 """ The license for the module """
 
-import os
-import re
+from os.path import splitext
+from re import M, findall
 from unittest import TestCase
 from unittest.mock import MagicMock, patch
 
@@ -131,9 +131,9 @@ class ExportAPITest(TestCase):
         # every type the stub declares has a marker in the module and
         # nothing else does, so that a name the checker accepts from the
         # module may be imported at runtime as well
-        path = os.path.splitext(export.__file__)[0] + ".pyi"
+        path = splitext(export.__file__)[0] + ".pyi"
         with open(path) as file:
-            names = re.findall(r"^class (\w+)\(TypedDict\):", file.read(), re.M)
+            names = findall(r"^class (\w+)\(TypedDict\):", file.read(), M)
         markers = [
             name
             for name, value in vars(export).items()

@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-*
+* Support for authenticating with an OAuth token set in the configuration, such as the never-expiring one of a service account - [#29](https://github.com/hivesolutions/omni-api/issues/29)
 
 ### Changed
 
