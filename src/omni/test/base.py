@@ -32,6 +32,8 @@ from unittest import TestCase
 from unittest.mock import MagicMock, patch
 from typing import Any
 
+import appier
+
 from omni import API, OmniError
 
 
@@ -84,6 +86,56 @@ class BaseTest(TestCase):
         self.assertEqual(api.base_url, "http://localhost:8080/")
         self.assertEqual(api.requests, [])
 
+    def test_access_token(self) -> None:
+        # the access token is read from the configuration (or provided as an
+        # argument) and puts the client in the OAuth mode, unless a username
+        # and a password are set, which take precedence over it
+        appier.conf_s("OMNI_ACCESS_TOKEN", "token")
+        try:
+            api = API(
+                base_url="http://localhost:8080/",
+                client_id=None,
+                client_secret=None,
+                username=None,
+                password=None,
+            )
+            self.assertEqual(api.access_token, "token")
+            self.assertEqual(api.is_oauth(), True)
+            self.assertEqual(api.get_access_token(), "token")
+
+            api = API(
+                base_url="http://localhost:8080/",
+                client_id=None,
+                client_secret=None,
+                username=None,
+                password=None,
+                access_token="other",
+            )
+            self.assertEqual(api.access_token, "other")
+            self.assertEqual(api.is_oauth(), True)
+
+            api = API(
+                base_url="http://localhost:8080/",
+                client_id=None,
+                client_secret=None,
+                username="username",
+                password="password",
+            )
+            self.assertEqual(api.access_token, "token")
+            self.assertEqual(api.is_direct(), True)
+        finally:
+            appier.conf_r("OMNI_ACCESS_TOKEN")
+
+        api = API(
+            base_url="http://localhost:8080/",
+            client_id=None,
+            client_secret=None,
+            username=None,
+            password=None,
+        )
+        self.assertEqual(api.access_token, None)
+        self.assertEqual(api.mode, appier.OAuthAPI.UNSET_MODE)
+
     def test_login(self) -> None:
         api = build_api()
         contents = dict(
@@ -123,6 +175,56 @@ class BaseTest(TestCase):
             api.get_session_id()
 
         self.assertEqual(get_mock.call_count, 1)
+
+    def test_access_token_session(self) -> None:
+        api = API(
+            base_url="http://localhost:8080/",
+            client_id=None,
+            client_secret=None,
+            username=None,
+            password=None,
+            access_token="token",
+        )
+        contents = dict(
+            username="username",
+            object_id=1,
+            acl={"sales.sale_transaction.list": 10},
+            session_id="session",
+        )
+
+        # the session is started on demand through the access token, as
+        # the OAuth clients do, and kept for the next requests
+        with patch.object(api, "get", return_value=contents) as get_mock:
+            session_id = api.get_session_id()
+            api.get_session_id()
+
+        self.assertEqual(session_id, "session")
+        self.assertEqual(api.session_id, "session")
+        self.assertEqual(api.username, "username")
+        self.assertEqual(list(api.tokens or []), ["sales.sale_transaction.list"])
+        get_mock.assert_called_once_with(
+            "http://localhost:8080/omni/oauth/start_session",
+            callback=False,
+            auth=False,
+            token=True,
+        )
+
+        # a session that is no longer valid is started again with the same
+        # access token, with no new authorization
+        contents = dict(contents, session_id="renewed")
+        params: dict[str, Any] = dict(session_id="session")
+        with patch.object(api, "get", return_value=contents) as get_mock:
+            api.auth_callback(params, {})
+
+        self.assertEqual(params["session_id"], "renewed")
+        self.assertEqual(api.session_id, "renewed")
+        self.assertEqual(api.access_token, "token")
+        get_mock.assert_called_once_with(
+            "http://localhost:8080/omni/oauth/start_session",
+            callback=False,
+            auth=False,
+            token=True,
+        )
 
     def test_handle_error(self) -> None:
         api = build_api()

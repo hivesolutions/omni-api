@@ -168,6 +168,7 @@ class API(
         self.scope = appier.conf("OMNI_SCOPE", SCOPE)
         self.username = appier.conf("OMNI_USERNAME", None)
         self.password = appier.conf("OMNI_PASSWORD", None)
+        self.access_token = appier.conf("OMNI_ACCESS_TOKEN", None)
         self.base_url = kwargs.get("base_url", self.base_url)
         self.open_url = kwargs.get(
             "open_url", appier.conf("OMNI_OPEN_URL", self.base_url)
@@ -177,7 +178,7 @@ class API(
         self.client_secret = kwargs.get("client_secret", self.client_secret)
         self.redirect_url = kwargs.get("redirect_url", self.redirect_url)
         self.scope = kwargs.get("scope", self.scope)
-        self.access_token = kwargs.get("access_token", None)
+        self.access_token = kwargs.get("access_token", self.access_token)
         self.session_id = kwargs.get("session_id", None)
         self.username = kwargs.get("username", self.username)
         self.password = kwargs.get("password", self.password)
@@ -329,6 +330,10 @@ class API(
         if self.username and self.password:
             return appier.OAuthAPI.DIRECT_MODE
         elif self.client_id and self.client_secret:
+            return appier.OAuthAPI.OAUTH_MODE
+        elif self.access_token:
+            # a manual OAuth token (one with no client) starts its sessions
+            # as the ones of the OAuth clients, through the access token
             return appier.OAuthAPI.OAUTH_MODE
         return appier.OAuthAPI.UNSET_MODE
 
