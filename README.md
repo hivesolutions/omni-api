@@ -23,7 +23,7 @@ Note that the `OMNI_ACCESS_TOKEN` is also used by an OAuth client (`OMNI_ID` and
 Typical usage of the Omni client implies the providing of the username and the password inside the target omni instance (Direct Mode).
 
 ```python
-api = omni.Api(
+api = omni.API(
     base_url = "http://frontdoorhq.com",
     username = "YOUR_USERNAME",
     password = "YOUR_PASSWORD"
@@ -33,16 +33,27 @@ api = omni.Api(
 Alternatively it's possible to use the api throught an OAuth base approach using the provided client id and secret values.
 
 ```python
-api = omni.Api(
+api = omni.API(
     base_url = "http://frontdoorhq.com",
     client_id = "YOUR_OAUTH_ID",
     client_secret = "YOUR_OAUTH_SECRET"
 )
 ```
 
-For these type of handling the `OAuthAccessError` exception must be handled and then the user must be redirect to the url provided by `api.oauth_autorize` method call.
+For these type of handling the `OAuthAccessError` exception must be handled and then the user must be redirect to the url provided by `api.oauth_authorize` method call.
 
 Running then the `api.oauth_access` call with the returned `code` from the server side that should be used to redeem the `access_token` required for session authentication.
+
+It's also possible to use the api with an access token generated in Omni (eg: a never-expiring token of a service account), with no need for the OAuth flow, as the session is started (and renewed when it expires) with the token itself.
+
+```python
+api = omni.API(
+    base_url = "http://frontdoorhq.com",
+    access_token = "YOUR_ACCESS_TOKEN"
+)
+```
+
+Note that the username and the password, when also set, take precedence over the access token.
 
 ## Documentation
 
