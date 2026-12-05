@@ -32,7 +32,7 @@ from unittest import TestCase
 from unittest.mock import MagicMock, patch
 from typing import Any
 
-import appier
+from appier import OAuthAPI, conf_r, conf_s
 
 from omni import API, OmniError
 
@@ -90,7 +90,7 @@ class BaseTest(TestCase):
         # the access token is read from the configuration (or provided as an
         # argument) and puts the client in the OAuth mode, unless a username
         # and a password are set, which take precedence over it
-        appier.conf_s("OMNI_ACCESS_TOKEN", "token")
+        conf_s("OMNI_ACCESS_TOKEN", "token")
         try:
             api = API(
                 base_url="http://localhost:8080/",
@@ -124,7 +124,7 @@ class BaseTest(TestCase):
             self.assertEqual(api.access_token, "token")
             self.assertEqual(api.is_direct(), True)
         finally:
-            appier.conf_r("OMNI_ACCESS_TOKEN")
+            conf_r("OMNI_ACCESS_TOKEN")
 
         api = API(
             base_url="http://localhost:8080/",
@@ -134,7 +134,7 @@ class BaseTest(TestCase):
             password=None,
         )
         self.assertEqual(api.access_token, None)
-        self.assertEqual(api.mode, appier.OAuthAPI.UNSET_MODE)
+        self.assertEqual(api.mode, OAuthAPI.UNSET_MODE)
 
     def test_login(self) -> None:
         api = build_api()

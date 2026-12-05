@@ -28,11 +28,11 @@ __copyright__ = "Copyright (c) 2008-2024 Hive Solutions Lda."
 __license__ = "Apache License, Version 2.0"
 """ The license for the module """
 
+from io import StringIO
+from os.path import join
+from tempfile import TemporaryDirectory
 from unittest import TestCase
 from typing import Any, Mapping, Sequence
-import io
-import os
-import tempfile
 
 from omni import export_util
 
@@ -103,8 +103,8 @@ class ExportUtilTest(TestCase):
         self.assertRaises(KeyError, export_util.get_field, object, "address.zip")
 
     def test_open_export(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            path = os.path.join(directory, "export.csv")
+        with TemporaryDirectory() as directory:
+            path = join(directory, "export.csv")
             file = export_util.open_export(path)
             try:
                 self.assertEqual(file.encoding, "latin-1")
@@ -134,7 +134,7 @@ class ExportUtilTest(TestCase):
         def callback(index: int, objects: Sequence[Mapping[str, Any]]) -> None:
             ticks.append((index, len(objects)))
 
-        file = io.StringIO()
+        file = StringIO()
         export_util.export(
             file,
             caller,
@@ -161,7 +161,7 @@ class ExportUtilTest(TestCase):
         # empty, and the names default to the attributes
         calls[:] = []
         ticks[:] = []
-        file = io.StringIO()
+        file = StringIO()
         export_util.export(file, caller, ["name"], step=3, callback=callback)
 
         self.assertEqual(file.getvalue(), "name\r\nJohn Doe\r\nJane Doe\r\nJim Doe\r\n")
@@ -169,7 +169,7 @@ class ExportUtilTest(TestCase):
         self.assertEqual(ticks, [(0, 3)])
 
         # nothing to export leaves the header alone
-        file = io.StringIO()
+        file = StringIO()
         export_util.export(file, lambda object: [], ["name"])
 
         self.assertEqual(file.getvalue(), "name\r\n")

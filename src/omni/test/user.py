@@ -30,8 +30,8 @@ __license__ = "Apache License, Version 2.0"
 
 from os import environ
 from unittest import TestCase
-from typing import TYPE_CHECKING
 from uuid import uuid4
+from typing import TYPE_CHECKING
 
 from omni import API, AclValue, Status, UserType
 
