@@ -16,6 +16,8 @@ Simple REST API wrapper for the Omni infra-structure.
 | **OMNI_PASSWORD**     | `str` | The password to be used on direct workflow (defaults to `None`).                                                         |
 | **OMNI_ACCESS_TOKEN** | `str` | The access token to be used on token workflow, when no username and password are set (defaults to `None`).               |
 
+Note that the `OMNI_ACCESS_TOKEN` is also used by an OAuth client (`OMNI_ID` and `OMNI_SECRET`) built with no access token of its own. A web app serving its users through OAuth should then always provide the user's access token to the client (even when `None`), so that it never acts with the permissions of the configured token.
+
 ## Usage
 
 Typical usage of the Omni client implies the providing of the username and the password inside the target omni instance (Direct Mode).
