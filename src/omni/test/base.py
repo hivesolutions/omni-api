@@ -32,7 +32,7 @@ from unittest import TestCase
 from unittest.mock import MagicMock, patch
 from typing import Any
 
-from appier import OAuthAPI, conf_r, conf_s
+from appier import OAuthAPI, conf_override
 
 from omni import API, OmniError
 
@@ -89,9 +89,10 @@ class BaseTest(TestCase):
     def test_access_token(self) -> None:
         # the access token is read from the configuration (or provided as an
         # argument) and puts the client in the OAuth mode, unless a username
-        # and a password are set, which take precedence over it
-        conf_s("OMNI_ACCESS_TOKEN", "token")
-        try:
+        # and a password are set, which take precedence over it, with the
+        # configuration restored at the end, as the live tests may use a
+        # token set in the environment
+        with conf_override("OMNI_ACCESS_TOKEN", "token"):
             api = API(
                 base_url="http://localhost:8080/",
                 client_id=None,
@@ -123,18 +124,19 @@ class BaseTest(TestCase):
             )
             self.assertEqual(api.access_token, "token")
             self.assertEqual(api.is_direct(), True)
-        finally:
-            conf_r("OMNI_ACCESS_TOKEN")
 
-        api = API(
-            base_url="http://localhost:8080/",
-            client_id=None,
-            client_secret=None,
-            username=None,
-            password=None,
-        )
-        self.assertEqual(api.access_token, None)
-        self.assertEqual(api.mode, OAuthAPI.UNSET_MODE)
+        # with no access token, not even one set in the environment, and no
+        # other mode the client is left with no mode
+        with conf_override("OMNI_ACCESS_TOKEN", None):
+            api = API(
+                base_url="http://localhost:8080/",
+                client_id=None,
+                client_secret=None,
+                username=None,
+                password=None,
+            )
+            self.assertEqual(api.access_token, None)
+            self.assertEqual(api.mode, OAuthAPI.UNSET_MODE)
 
     def test_login(self) -> None:
         api = build_api()
