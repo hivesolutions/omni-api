@@ -26,6 +26,13 @@ class PaymentState:
 class PaymentMethod(Base):
     payment_method_string: str
 
+class CardPayment(PaymentMethod):
+    card_type: str | None
+    cardholder_name: str | None
+    card_number: str | None
+    expiration_year: int | None
+    expiration_month: int | None
+
 class PaymentLine(Base):
     payment_type: PaymentTypeT
     payment_area: PaymentAreaT
@@ -33,7 +40,7 @@ class PaymentLine(Base):
     payment_date: float | None
     amount: NotRequired[CurrencyValue]
     refunded_amount: NotRequired[CurrencyValue | None]
-    payment_method: NotRequired[PaymentMethod]
+    payment_method: NotRequired[PaymentMethod | CardPayment]
 
 class Payment(Base):
     date: float

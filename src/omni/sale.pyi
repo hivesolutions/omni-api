@@ -3,9 +3,11 @@ from typing import Any, Literal, Mapping, NotRequired, Sequence, TypedDict
 from .base import BaseDelta, BaseReference
 from .price import Price
 from .invoice import Invoice
-from .payment import PaymentStateT, PaymentDelta
+from .payment import Payment, PaymentStateT, PaymentDelta
 from .receipt import Receipt
+from .return_ import Return
 from .customer import Customer
+from .employee import Employee
 from .operation import Operation, OperationDelta, VatItem
 from .sale_line import SaleLine, SaleLineDelta
 from .sale_snapshot import SaleStats
@@ -54,6 +56,9 @@ class Sale(Operation):
     price_vat: float
     no_discount_price_vat: float
     customer: Customer | None
+    primary_seller: NotRequired[Employee | None]
+    primary_payment: NotRequired[Payment | None]
+    customer_returns: NotRequired[Sequence[Return]]
     sale_lines: NotRequired[Sequence[SaleLine]]
 
 class SaleVat(TypedDict):
