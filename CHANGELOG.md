@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-*
+* Typed seller, masked payment and returns of the sales, and the returns with their customer, store, processor and sale - [hivesolutions/omni#513](https://github.com/hivesolutions/omni/pull/513)
 
 ### Changed
 

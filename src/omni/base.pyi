@@ -24,6 +24,7 @@ from .purchase import PurchaseAPI
 from .receipt import ReceiptAPI
 from .repair import RepairAPI
 from .repair_operation import RepairOperationAPI
+from .return_ import ReturnAPI
 from .role import RoleAPI
 from .saft_pt import SaftPtAPI
 from .sale import SaleAPI
@@ -295,6 +296,7 @@ class API(
     ExportAPI,
     FamilyAPI,
     ClassAPI,
+    ReturnAPI,
     SaftPtAPI,
     InvoiceAPI,
     ReceiptAPI,
