@@ -9,15 +9,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+*
+
+### Changed
+
+*
+
+### Fixed
+
+*
+
+## [0.20.0] - 2026-12-19
+
+### Added
+
 * Typed seller, masked payment and returns of the sales, and the returns with their customer, store, processor and sale - [hivesolutions/omni#513](https://github.com/hivesolutions/omni/pull/513)
 
 ### Changed
 
 * Typed the observations of every operation, such as the sales, purchases, returns, transfers and repairs, and not only the ones of the supplier bills - [hivesolutions/omni#526](https://github.com/hivesolutions/omni/pull/526)
-
-### Fixed
-
-*
 
 ## [0.19.0] - 2026-12-05
 
