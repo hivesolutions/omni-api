@@ -58,6 +58,7 @@ class ReturnTest(TestCase):
                 {
                     "object_id": 1,
                     "identifier": "CTR1",
+                    "observations": "Wrong size",
                     "price_vat": 10.6,
                     "price": {"value": 8.62, "currency": "EUR"},
                     "customer": {"object_id": 2, "name": "Ana"},
@@ -68,6 +69,7 @@ class ReturnTest(TestCase):
                 {
                     "object_id": 6,
                     "identifier": "CTR6",
+                    "observations": None,
                     "price_vat": 4.0,
                     "price": {"value": 3.25, "currency": "EUR"},
                     "customer": None,
@@ -86,6 +88,7 @@ class ReturnTest(TestCase):
         self.assertEqual(args[1], "GET")
         self.assertEqual(len(returns), 2)
         self.assertEqual(returns[0]["identifier"], "CTR1")
+        self.assertEqual(returns[0]["observations"], "Wrong size")
         self.assertEqual(returns[0]["price"]["value"], 8.62)
         self.assertEqual(returns[0]["price_vat"], 10.6)
         customer = returns[0].get("customer")
@@ -96,6 +99,7 @@ class ReturnTest(TestCase):
         self.assertEqual(processor and processor["name"], "Bob")
         sale = returns[0].get("sale")
         self.assertEqual(sale and sale["identifier"], "STR5")
+        self.assertEqual(returns[1]["observations"], None)
         self.assertEqual(returns[1].get("customer"), None)
         self.assertEqual(returns[1].get("return_site"), None)
         self.assertEqual(returns[1].get("primary_return_processor"), None)

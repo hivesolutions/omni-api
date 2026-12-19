@@ -114,7 +114,9 @@ class SupplierBillTest(TestCase):
         self.assertEqual(payments[0]["payment_method"], None)
 
     def test_update_supplier_bill(self) -> None:
-        payload: SupplierBillPayload = {"supplier_bill": {"reference": "statement-1"}}
+        payload: SupplierBillPayload = {
+            "supplier_bill": {"reference": "statement-1", "observations": "late"}
+        }
         result = self.api.update_supplier_bill(1, payload)
 
         method, url, kwargs = self.api.requests[0]
@@ -183,6 +185,7 @@ class SupplierBillTest(TestCase):
                 "currency": "EUR",
                 "description": "Statement 1",
                 "request_key": "statement-1",
+                "observations": "late",
             }
         }
         result = self.api.create_payment_supplier_bill(1, payload)

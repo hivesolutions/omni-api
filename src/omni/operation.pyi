@@ -14,10 +14,12 @@ class Operation(Base, Identifiable):
     date: float
     type: OperationTypeT
     document_code: str | None
+    observations: str | None
 
 class OperationDelta(BaseDelta, IdentifiableDelta):
     date: NotRequired[float]
     type: NotRequired[OperationTypeT]
+    observations: NotRequired[str | None]
 
 class VatItem(TypedDict):
     vat_rate: float
