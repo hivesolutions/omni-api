@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-*
+* Typed the observations of every operation, such as the sales, purchases, returns, transfers and repairs, and not only the ones of the supplier bills - [hivesolutions/omni#526](https://github.com/hivesolutions/omni/pull/526)
 
 ### Fixed
 

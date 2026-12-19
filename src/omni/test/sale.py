@@ -52,6 +52,7 @@ class SaleTest(TestCase):
     def test_create_sale(self) -> None:
         payload: SalePayload = {
             "transaction": {
+                "observations": "Gift wrapped",
                 "sale_lines": [{"merchandise": {"object_id": 1}, "quantity": 1}],
                 "primary_payment": {
                     "payment_lines": [
@@ -78,6 +79,7 @@ class SaleTest(TestCase):
         response.read.return_value = dumps(
             {
                 "object_id": 1,
+                "observations": "Gift wrapped",
                 "primary_seller": {"object_id": 2, "name": "Bob"},
                 "primary_payment": {
                     "object_id": 3,
@@ -104,6 +106,7 @@ class SaleTest(TestCase):
 
         args = resolve.call_args[0]
         self.assertEqual(args[1], "GET")
+        self.assertEqual(sale["observations"], "Gift wrapped")
         seller = sale.get("primary_seller")
         self.assertEqual(seller and seller["name"], "Bob")
         payment = sale.get("primary_payment")
@@ -199,6 +202,7 @@ class SaleLiveTest(TestCase):
 
         payload: SalePayload = {
             "transaction": {
+                "observations": "Gift wrapped",
                 "sale_lines": [
                     {"merchandise": {"object_id": item["object_id"]}, "quantity": 1}
                 ],
@@ -223,6 +227,7 @@ class SaleLiveTest(TestCase):
 
         full = self.api.get_sale(sale["object_id"])
         self.assertEqual(full["customer"], None)
+        self.assertEqual(full["observations"], "Gift wrapped")
         self.assertAlmostEqual(full["price_vat"], retail_price, places=2)
         lines = full.get("sale_lines") or []
         self.assertEqual(len(lines), 1)

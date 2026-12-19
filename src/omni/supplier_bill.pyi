@@ -6,7 +6,7 @@ from .store import FunctionalUnit
 from .payment import Payment
 from .purchase import Purchase
 from .supplier import Supplier
-from .operation import Operation
+from .operation import Operation, OperationDelta
 from .workflow_message import WorkflowMessage
 from .workflow_operation import WorkflowEvent, WorkflowOperation, WorkflowOperationDelta
 
@@ -42,7 +42,6 @@ class SupplierBill(WorkflowOperation[SupplierBillStateT]):
     outstanding_amount: float
     credit_amount: float
     balance_confirmed: Literal[0, 1]
-    observations: str | None
     purchase: Purchase
     supplier: Supplier
     billing_site: FunctionalUnit | None
@@ -57,7 +56,6 @@ class SupplierBillDelta(WorkflowOperationDelta):
     due_date: NotRequired[float]
     reference: NotRequired[str | None]
     payment_terms_days: NotRequired[int]
-    observations: NotRequired[str | None]
 
 class SupplierBillPayload(BaseDelta):
     supplier_bill: SupplierBillDelta
@@ -83,7 +81,7 @@ class SupplierBillPayment(Operation):
     create_user: BaseUser | None
     modify_user: BaseUser | None
 
-class SupplierBillPaymentDelta(BaseDelta):
+class SupplierBillPaymentDelta(OperationDelta):
     entry_type: NotRequired[SupplierBillPaymentTypeT]
     applied_amount: float
     application_date: NotRequired[float]

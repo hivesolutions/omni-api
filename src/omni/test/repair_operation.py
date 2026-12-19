@@ -55,6 +55,7 @@ class RepairOperationTest(TestCase):
                 "repair_type": RepairType.QUOTATION,
                 "customer": {"object_id": 1},
                 "item_reference": "SN-0001",
+                "observations": "Urgent",
             }
         }
         self.api.create_repair_operation(payload)
@@ -135,6 +136,7 @@ class RepairOperationLiveTest(TestCase):
                 "customer": {"object_id": customers[0]["object_id"]},
                 "item_reference": "SN-LIFECYCLE",
                 "problem_description": "does not start",
+                "observations": "Urgent",
             }
         }
         operation = self.api.create_repair_operation(payload)
@@ -145,6 +147,7 @@ class RepairOperationLiveTest(TestCase):
         self.assertEqual(operation["priority"], RepairPriority.HIGH)
         self.assertEqual(operation["item_reference"], "SN-LIFECYCLE")
         self.assertEqual(operation["problem_description"], "does not start")
+        self.assertEqual(operation["observations"], "Urgent")
         self.assertEqual(operation["status"], Status.ENABLED)
 
         operation = self.api.approve_repair_operation(object_id)
