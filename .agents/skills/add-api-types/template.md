@@ -1,6 +1,6 @@
 # Add API Types - Template
 
-Skeleton for `src/omni/<module>.pyi`, mirroring the structure of `sale.pyi`. Save with CRLF line endings, run `black .` after filling it in and register the API mixin in `base.pyi`. No license header - stub files start directly at the imports. Relative imports are ordered by module name length (ties alphabetical), matching the codebase style.
+Skeleton for `src/omni/<module>.pyi`, mirroring the structure of `sale.pyi`. Save with LF line endings, run `black .` after filling it in and register the API mixin in `base.pyi`. No license header - stub files start directly at the imports. Relative imports are ordered by module name length (ties alphabetical), matching the codebase style.
 
 ```python
 from typing import Any, Literal, Mapping, NotRequired, Sequence, TypedDict
@@ -53,6 +53,6 @@ Checklist after filling in:
 - [ ] New intermediate hierarchy classes created where missing (entity and `Delta` sides)
 - [ ] Enumerated fields have a `T`-suffixed alias plus a runtime namespace class (bottom of the `.py`, exported from `__init__.py`)
 - [ ] API mixin imported and registered in `base.pyi` (alphabetical imports, `base.py` bases order)
-- [ ] `black --check` clean, `pyright --pythonversion 3.13` clean, CRLF endings preserved
+- [ ] `black --check` clean, `pyright --pythonversion 3.13` clean, LF endings
 - [ ] Wire format verified against the Omni controller (or a live demo instance for writes)
 - [ ] `CHANGELOG.md` updated under `## [Unreleased]`

@@ -27,7 +27,7 @@ Type an API operation end-to-end: the read entity, the write `Delta`/`Payload` t
 6. **Type the enumerations**: for every enumerated field add the `T`-suffixed `Literal` alias used in annotations plus the runtime namespace class with the named constants (see Field Typing Rules); the class goes at the bottom of the `.py` module (after the API and marker classes) and is exported from `__init__.py` like `TaskState`.
 7. **Place each type in the module** mirroring the Omni model layout: line types live in their own `<x>_line.pyi` (like `sale_line.pyi`), documents under `document.pyi`/`signed_document.pyi`, and so on.
 8. **Register any new API mixin** in `base.pyi`: imports in alphabetical order, class bases in the same relative order as `base.py`.
-9. **Format and check**: `black` formatting, `pyright --pythonversion 3.13` with zero errors, CRLF line endings preserved (the whole repo uses CRLF).
+9. **Format and check**: `black` formatting, `pyright --pythonversion 3.13` with zero errors, LF line endings (the whole repo uses LF).
 10. **Verify against a live instance** whenever the operation writes or the serialization is uncertain - see Live Testing below. A payload type is only proven when the same body both passes the type checker and succeeds on the wire.
 11. **Update `CHANGELOG.md`** under `## [Unreleased]` (one short high-level bullet, no code identifiers).
 
@@ -73,7 +73,7 @@ Static checks, always required before committing:
 ```bash
 python3 -m black --check src/omni/*.pyi
 npx pyright --pythonversion 3.13 src/omni/*.pyi
-file src/omni/*.pyi | grep -vc CRLF   # must print 0
+file src/omni/*.pyi | grep -c CRLF   # must print 0
 ```
 
 ## Live Testing
@@ -105,7 +105,7 @@ The instance is disposable: demo data can be reloaded at will with `RESET_DB=1`,
 
 ## Gotchas
 
-- `.pyi` files use CRLF like the rest of the repo; write them byte-exact, editors and scripts may silently convert.
+- `.pyi` files use LF like the rest of the repo.
 - `NotRequired` is imported from `typing`, which requires the checker to target Python 3.11+ (`--pythonversion 3.13`).
 - A TypedDict subclass cannot re-declare an inherited key with a different type - declare shared keys once at the right level (eg: `payload` on `Document`, not per document subclass).
 - A stub-only name cannot be imported at runtime: anything users import in real code (the enumeration namespace classes) needs a runtime counterpart in the `.py`; pure type names (`Delta`s, `Payload`s, aliases) are imported by consumers under `if TYPE_CHECKING`.
