@@ -1,6 +1,6 @@
 from typing import Literal, NotRequired, Sequence
 
-from .base import BaseDelta, BaseReference, Result
+from .base import BaseDelta, BaseReference, EmptyReference, Result
 from .sale import Sale
 from .price import Price
 from .store import FunctionalUnit
@@ -71,9 +71,9 @@ class RepairOperationDelta(WorkflowOperationDelta):
     owner: NotRequired[BaseReference]
     employee: NotRequired[BaseReference]
     customer: NotRequired[BaseReference]
-    supplier: NotRequired[BaseReference]
-    merchandise: NotRequired[BaseReference]
-    sale_transaction: NotRequired[BaseReference]
+    supplier: NotRequired[BaseReference | EmptyReference]
+    merchandise: NotRequired[BaseReference | EmptyReference]
+    sale_transaction: NotRequired[BaseReference | EmptyReference]
 
 class RepairOperationPayload(BaseDelta):
     repair_operation: RepairOperationDelta

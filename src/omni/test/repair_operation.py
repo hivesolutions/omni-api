@@ -65,6 +65,25 @@ class RepairOperationTest(TestCase):
         self.assertEqual(url, "http://localhost:8080/omni/repair_operations.json")
         self.assertEqual(kwargs["data_j"], payload)
 
+    def test_update_repair_operation(self) -> None:
+        payload: RepairOperationPayload = {
+            "repair_operation": {
+                "title": "Screen repair",
+                "repair_type": RepairType.QUOTATION,
+                "supplier": {"object_id": ""},
+                "merchandise": {"object_id": ""},
+                "sale_transaction": {"object_id": ""},
+            }
+        }
+        self.api.update_repair_operation(1, payload)
+
+        method, url, kwargs = self.api.requests[0]
+        self.assertEqual(method, "POST")
+        self.assertEqual(
+            url, "http://localhost:8080/omni/repair_operations/1/update.json"
+        )
+        self.assertEqual(kwargs["data_j"], payload)
+
     def test_transitions(self) -> None:
         self.api.approve_repair_operation(1)
         self.api.reject_repair_operation(1)
@@ -122,6 +141,67 @@ class RepairOperationLiveTest(TestCase):
         if not environ.get("OMNI_TEST_LIVE"):
             self.skipTest("no live omni instance configured")
         self.api = API()
+
+    def test_update(self) -> None:
+        customers = self.api.list_persons(number_records=1)
+        suppliers = self.api.list_companies(number_records=1)
+        sales = self.api.list_sales(number_records=1)
+        if not customers or not suppliers or not sales:
+            self.skipTest("no customer, supplier or sale available")
+        product = [
+            value
+            for value in self.api.list_store_merchandise(number_records=10)
+            if value["_class"] == "Product"
+        ][0]
+
+        payload: RepairOperationPayload = {
+            "repair_operation": {
+                "title": "Update repair",
+                "repair_type": RepairType.QUOTATION,
+                "customer": {"object_id": customers[0]["object_id"]},
+                "item_reference": "SN-UPDATE",
+                "supplier": {"object_id": suppliers[0]["object_id"]},
+                "merchandise": {"object_id": product["object_id"]},
+                "sale_transaction": {"object_id": sales[0]["object_id"]},
+            }
+        }
+        object_id = self.api.create_repair_operation(payload)["object_id"]
+        full = self.api.get_repair_operation(object_id)
+        self.assertEqual(
+            (full.get("merchandise") or {}).get("object_id"), product["object_id"]
+        )
+        self.assertEqual(
+            (full.get("sale_transaction") or {}).get("object_id"),
+            sales[0]["object_id"],
+        )
+
+        # the supplier is not part of the repair operation that is
+        # returned, so it's verified through the filter of the list
+        filters = ["supplier:equals:%d" % suppliers[0]["object_id"]]
+        operations = self.api.list_repair_operations(object={"find_d": filters})
+        self.assertEqual(
+            object_id in [value["object_id"] for value in operations], True
+        )
+
+        removal: RepairOperationPayload = {
+            "repair_operation": {
+                "title": "Update repair",
+                "repair_type": RepairType.QUOTATION,
+                "supplier": {"object_id": ""},
+                "merchandise": {"object_id": ""},
+                "sale_transaction": {"object_id": ""},
+            }
+        }
+        self.api.update_repair_operation(object_id, removal)
+        full = self.api.get_repair_operation(object_id)
+        self.assertEqual("merchandise" in full, True)
+        self.assertEqual(full.get("merchandise"), None)
+        self.assertEqual("sale_transaction" in full, True)
+        self.assertEqual(full.get("sale_transaction"), None)
+        operations = self.api.list_repair_operations(object={"find_d": filters})
+        self.assertEqual(
+            object_id in [value["object_id"] for value in operations], False
+        )
 
     def test_lifecycle(self) -> None:
         customers = self.api.list_persons(number_records=1)

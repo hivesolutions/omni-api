@@ -51,6 +51,7 @@ from . import identifiable
 from . import inventory_check
 from . import inventory_line
 from . import invoice
+from . import job_title
 from . import media
 from . import merchandise
 from . import merchandise_rule
@@ -135,6 +136,7 @@ from .identifiable import IdentifiableAPI
 from .inventory_check import InventoryCheckAPI
 from .inventory_line import InventoryLineAPI
 from .invoice import InvoiceAPI
+from .job_title import JobTitleAPI, JobTitle, JobTitleDelta, JobTitlePayload
 from .media import MediaAPI, MediaVisibility
 from .merchandise import MerchandiseAPI, Sellable, Stockable, PricingType
 from .merchandise_rule import (

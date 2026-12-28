@@ -45,6 +45,7 @@ from .base import build_api, build_mock
 
 if TYPE_CHECKING:
     from omni.brand import BrandPayload
+    from omni.family import FamilyPayload
     from omni.merchandise_rule import MerchandiseRuleImport, MerchandiseRulePayload
 
 
@@ -108,6 +109,17 @@ class MerchandiseRuleTest(TestCase):
             url, "http://localhost:8080/omni/merchandise_rules/1/update.json"
         )
         self.assertEqual(result, {})
+        self.assertEqual(kwargs, dict(data_j=payload))
+
+        payload = {
+            "merchandise_rule": {
+                "group_": {"object_id": ""},
+                "brand": {"object_id": ""},
+            }
+        }
+        self.api.update_merchandise_rule(1, payload)
+
+        _method, _url, kwargs = self.api.requests[1]
         self.assertEqual(kwargs, dict(data_j=payload))
 
     def test_import_merchandise_rules(self) -> None:
@@ -212,8 +224,13 @@ class MerchandiseRuleLiveTest(TestCase):
         self.assertEqual(merchandise_rules[0]["target_string"], "name")
         self.assertEqual("brand" in merchandise_rules[0], False)
 
+        family: FamilyPayload = {"family": {"name": "omni_api_test_family_%s" % suffix}}
+        family_id = self.api.create_family(family)["object_id"]
         update: MerchandiseRulePayload = {
-            "merchandise_rule": {"target": MerchandiseRuleTarget.CODE}
+            "merchandise_rule": {
+                "target": MerchandiseRuleTarget.CODE,
+                "group_": {"object_id": family_id},
+            }
         }
         updated = self.api.update_merchandise_rule(created["object_id"], update)
         self.assertEqual(updated["target"], MerchandiseRuleTarget.CODE)
@@ -221,7 +238,21 @@ class MerchandiseRuleLiveTest(TestCase):
 
         full = self.api.get_merchandise_rule(created["object_id"])
         self.assertEqual(full["target_string"], "code")
+        self.assertEqual((full.get("group_") or {}).get("object_id"), family_id)
         self.assertEqual((full.get("brand") or {}).get("object_id"), brand_id)
+
+        removal: MerchandiseRulePayload = {
+            "merchandise_rule": {
+                "group_": {"object_id": ""},
+                "brand": {"object_id": ""},
+            }
+        }
+        self.api.update_merchandise_rule(created["object_id"], removal)
+        full = self.api.get_merchandise_rule(created["object_id"])
+        self.assertEqual("group_" in full, True)
+        self.assertEqual(full.get("group_"), None)
+        self.assertEqual("brand" in full, True)
+        self.assertEqual(full.get("brand"), None)
 
     def test_import(self) -> None:
         suffix = uuid4().hex[:8]

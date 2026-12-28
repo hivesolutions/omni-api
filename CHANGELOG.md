@@ -9,10 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-*
+* Support for the job titles, from their listing to their creation and update - [#33](https://github.com/hivesolutions/omni-api/issues/33)
+* Typed job title and manager of the employees - [#33](https://github.com/hivesolutions/omni-api/issues/33)
 
 ### Changed
 
+* Typed the removal of the optional relations, such as the brand of a product or the sale of a repair - [#33](https://github.com/hivesolutions/omni-api/issues/33)
 * Python 3.15 in the continuous integration pipeline
 * Releases built on Python 3.15
 * Line endings of the files normalized to LF
