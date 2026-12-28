@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-*
+* Support for the job titles, from their listing to their creation and update - [#33](https://github.com/hivesolutions/omni-api/issues/33)
 
 ### Changed
 

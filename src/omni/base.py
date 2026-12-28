@@ -58,6 +58,7 @@ from . import document
 from . import employee
 from . import sub_class
 from . import warehouse
+from . import job_title
 from . import sale_order
 from . import credit_note
 from . import sub_product
@@ -135,6 +136,7 @@ class API(
     employee.EmployeeAPI,
     sub_class.SubClassAPI,
     warehouse.WarehouseAPI,
+    job_title.JobTitleAPI,
     sale_order.SaleOrderAPI,
     credit_note.CreditNoteAPI,
     sub_product.SubProductAPI,

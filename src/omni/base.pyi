@@ -15,6 +15,7 @@ from .family import FamilyAPI
 from .identifiable import IdentifiableAPI
 from .inventory_check import InventoryCheckAPI
 from .invoice import InvoiceAPI
+from .job_title import JobTitleAPI
 from .media import MediaAPI
 from .merchandise import MerchandiseAPI
 from .merchandise_rule import MerchandiseRuleAPI
@@ -91,6 +92,10 @@ OAuthScopeT = Literal[
     "foundation.employee.show.self",
     "foundation.employee.update",
     "foundation.employee.delete",
+    "foundation.job_title.list",
+    "foundation.job_title.create",
+    "foundation.job_title.show",
+    "foundation.job_title.update",
     "foundation.log_entry.list",
     "foundation.log_entry.show",
     "foundation.media.list",
@@ -308,6 +313,7 @@ class API(
     EmployeeAPI,
     SubClassAPI,
     WarehouseAPI,
+    JobTitleAPI,
     MerchandiseAPI,
     ConsignmentAPI,
     OauthTokenAPI,
