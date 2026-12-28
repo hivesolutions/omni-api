@@ -42,6 +42,7 @@ from . import currency_value
 from . import customer
 from . import document
 from . import employee
+from . import employee_manager
 from . import entity
 from . import errors
 from . import export

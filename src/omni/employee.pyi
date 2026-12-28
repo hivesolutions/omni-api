@@ -1,14 +1,10 @@
-from typing import NotRequired, Sequence, TypedDict
+from typing import NotRequired, Sequence
 
 from .base import BaseDelta, BaseReference, EmptyReference
 from .person import Person, PersonDelta
 from .job_title import JobTitle
 from .identifiable import Identifiable, IdentifiableDelta
-
-class EmployeeManager(TypedDict):
-    _class: str
-    object_id: int
-    representation: str | None
+from .employee_manager import EmployeeManager
 
 class Employee(Person, Identifiable):
     job_title: NotRequired[JobTitle | None]

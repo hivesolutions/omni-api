@@ -83,10 +83,6 @@ class EmployeeAPI(object):
         return contents
 
 
-class EmployeeManager(dict):
-    pass
-
-
 class Employee(dict):
     pass
 
