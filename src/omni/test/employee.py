@@ -81,7 +81,11 @@ class EmployeeTest(TestCase):
         self.assertEqual(kwargs["data_j"], payload)
 
         payload = {
-            "employee": {"job_title": {"object_id": ""}, "manager": {"object_id": ""}}
+            "employee": {
+                "primary_address": {"object_id": ""},
+                "job_title": {"object_id": ""},
+                "manager": {"object_id": ""},
+            }
         }
         self.api.update_employee(1, payload)
 
@@ -150,58 +154,68 @@ class EmployeeLiveTest(TestCase):
         full = self.api.get_employee(employee["object_id"])
         self.assertEqual(full["observations"], previous)
 
+    def test_address(self) -> None:
+        payload: EmployeePayload = {
+            "employee": {"name": "omni_api_test_employee_%s" % uuid4().hex[:8]}
+        }
+        object_id = self.api.create_employee(payload)["object_id"]
+        full = self.api.get_employee(object_id)
+        self.assertNotEqual(full.get("primary_address"), None)
+
+        removal: EmployeePayload = {"employee": {"primary_address": {"object_id": ""}}}
+        self.api.update_employee(object_id, removal)
+        full = self.api.get_employee(object_id)
+        self.assertEqual("primary_address" in full, True)
+        self.assertEqual(full.get("primary_address"), None)
+
     def test_job_title(self) -> None:
-        name = "omni_api_test_job_title_%s" % uuid4().hex[:8]
+        suffix = uuid4().hex[:8]
+        name = "omni_api_test_job_title_%s" % suffix
         job_title: JobTitlePayload = {"job_title": {"name": name}}
         job_title_id = self.api.create_job_title(job_title)["object_id"]
-        employee = self.api.list_employees(number_records=1)[0]
-        previous = employee.get("job_title")
 
         payload: EmployeePayload = {
-            "employee": {"job_title": {"object_id": job_title_id}}
+            "employee": {
+                "name": "omni_api_test_employee_%s" % suffix,
+                "job_title": {"object_id": job_title_id},
+            }
         }
-        self.api.update_employee(employee["object_id"], payload)
-        full = self.api.get_employee(employee["object_id"])
+        object_id = self.api.create_employee(payload)["object_id"]
+        full = self.api.get_employee(object_id)
         self.assertEqual((full.get("job_title") or {}).get("object_id"), job_title_id)
         self.assertEqual(full["job_title_name"], name)
 
         employees = self.api.list_employees(
             object={"find_d": ["job_title:equals:%d" % job_title_id]}
         )
-        self.assertEqual(
-            [value["object_id"] for value in employees], [employee["object_id"]]
-        )
+        self.assertEqual([value["object_id"] for value in employees], [object_id])
         self.assertEqual(employees[0]["job_title_name"], name)
 
         removal: EmployeePayload = {"employee": {"job_title": {"object_id": ""}}}
-        self.api.update_employee(employee["object_id"], removal)
-        full = self.api.get_employee(employee["object_id"])
+        self.api.update_employee(object_id, removal)
+        full = self.api.get_employee(object_id)
         self.assertEqual("job_title" in full, True)
         self.assertEqual(full.get("job_title"), None)
         self.assertEqual(full["job_title_name"], None)
 
-        if previous:
-            restore: EmployeePayload = {
-                "employee": {"job_title": {"object_id": previous["object_id"]}}
-            }
-            self.api.update_employee(employee["object_id"], restore)
-        full = self.api.get_employee(employee["object_id"])
-        self.assertEqual(full["job_title_name"], employee["job_title_name"])
+        update: EmployeePayload = {
+            "employee": {"job_title": {"object_id": job_title_id}}
+        }
+        self.api.update_employee(object_id, update)
+        full = self.api.get_employee(object_id)
+        self.assertEqual(full["job_title_name"], name)
 
     def test_manager(self) -> None:
         manager = self.api.self_employee()
-        employee = [
-            value
-            for value in self.api.list_employees()
-            if not value["object_id"] == manager["object_id"]
-        ][0]
-        previous = employee.get("manager")
 
         payload: EmployeePayload = {
-            "employee": {"manager": {"object_id": manager["object_id"]}}
+            "employee": {
+                "name": "omni_api_test_employee_%s" % uuid4().hex[:8],
+                "manager": {"object_id": manager["object_id"]},
+            }
         }
-        self.api.update_employee(employee["object_id"], payload)
-        full = self.api.get_employee(employee["object_id"])
+        object_id = self.api.create_employee(payload)["object_id"]
+        full = self.api.get_employee(object_id)
         result = full.get("manager") or {}
         self.assertEqual(result.get("_class"), "Employee")
         self.assertEqual(result.get("object_id"), manager["object_id"])
@@ -213,33 +227,28 @@ class EmployeeLiveTest(TestCase):
         employees = self.api.list_employees(
             object={"find_d": ["manager:equals:%d" % manager["object_id"]]}
         )
-        self.assertEqual(
-            employee["object_id"] in [value["object_id"] for value in employees], True
-        )
+        self.assertEqual(object_id in [value["object_id"] for value in employees], True)
 
         # neither the employee itself nor someone that already
         # reports to it may be the manager of an employee
-        for object_id in (manager["object_id"], employee["object_id"]):
+        for manager_id in (manager["object_id"], object_id):
             invalid: EmployeePayload = {
-                "employee": {"manager": {"object_id": object_id}}
+                "employee": {"manager": {"object_id": manager_id}}
             }
             with self.assertRaises(OmniError) as context:
                 self.api.update_employee(manager["object_id"], invalid)
             self.assertEqual(context.exception.name(), "ModelValidationError")
 
         removal: EmployeePayload = {"employee": {"manager": {"object_id": ""}}}
-        self.api.update_employee(employee["object_id"], removal)
-        full = self.api.get_employee(employee["object_id"])
+        self.api.update_employee(object_id, removal)
+        full = self.api.get_employee(object_id)
         self.assertEqual("manager" in full, True)
         self.assertEqual(full.get("manager"), None)
         self.assertEqual(full["manager_representation"], None)
 
-        if previous:
-            restore: EmployeePayload = {
-                "employee": {"manager": {"object_id": previous["object_id"]}}
-            }
-            self.api.update_employee(employee["object_id"], restore)
-        full = self.api.get_employee(employee["object_id"])
-        self.assertEqual(
-            full["manager_representation"], employee["manager_representation"]
-        )
+        update: EmployeePayload = {
+            "employee": {"manager": {"object_id": manager["object_id"]}}
+        }
+        self.api.update_employee(object_id, update)
+        full = self.api.get_employee(object_id)
+        self.assertEqual(full["manager_representation"], manager["representation"])
