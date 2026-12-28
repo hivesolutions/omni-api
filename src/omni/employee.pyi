@@ -1,14 +1,24 @@
-from typing import Sequence
+from typing import NotRequired, Sequence, TypedDict
 
-from .base import BaseDelta
+from .base import BaseDelta, BaseReference, EmptyReference
 from .person import Person, PersonDelta
+from .job_title import JobTitle
 from .identifiable import Identifiable, IdentifiableDelta
 
+class EmployeeManager(TypedDict):
+    _class: str
+    object_id: int
+    representation: str | None
+
 class Employee(Person, Identifiable):
-    pass
+    job_title: NotRequired[JobTitle | None]
+    job_title_name: str | None
+    manager: NotRequired[EmployeeManager | None]
+    manager_representation: str | None
 
 class EmployeeDelta(PersonDelta, IdentifiableDelta):
-    pass
+    job_title: NotRequired[BaseReference | EmptyReference]
+    manager: NotRequired[BaseReference | EmptyReference]
 
 class EmployeePayload(BaseDelta):
     employee: EmployeeDelta

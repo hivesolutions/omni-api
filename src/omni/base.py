@@ -362,5 +362,9 @@ class BaseReference(dict):
     pass
 
 
+class EmptyReference(dict):
+    pass
+
+
 class Result(dict):
     pass

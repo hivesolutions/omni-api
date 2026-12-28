@@ -282,6 +282,9 @@ class BaseDelta(TypedDict):
 class BaseReference(TypedDict):
     object_id: int
 
+class EmptyReference(TypedDict):
+    object_id: Literal[""]
+
 class Result(TypedDict):
     result: str
 
