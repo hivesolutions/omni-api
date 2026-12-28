@@ -110,6 +110,17 @@ class MerchandiseRuleTest(TestCase):
         self.assertEqual(result, {})
         self.assertEqual(kwargs, dict(data_j=payload))
 
+        payload = {
+            "merchandise_rule": {
+                "group_": {"object_id": ""},
+                "brand": {"object_id": ""},
+            }
+        }
+        self.api.update_merchandise_rule(1, payload)
+
+        _method, _url, kwargs = self.api.requests[1]
+        self.assertEqual(kwargs, dict(data_j=payload))
+
     def test_import_merchandise_rules(self) -> None:
         items: list[MerchandiseRuleImport] = [
             {"name": "ThinkBook Laptops", "target": "code", "pattern": "^THINKBOOK-"},
@@ -222,6 +233,14 @@ class MerchandiseRuleLiveTest(TestCase):
         full = self.api.get_merchandise_rule(created["object_id"])
         self.assertEqual(full["target_string"], "code")
         self.assertEqual((full.get("brand") or {}).get("object_id"), brand_id)
+
+        removal: MerchandiseRulePayload = {
+            "merchandise_rule": {"brand": {"object_id": ""}}
+        }
+        self.api.update_merchandise_rule(created["object_id"], removal)
+        full = self.api.get_merchandise_rule(created["object_id"])
+        self.assertEqual("brand" in full, True)
+        self.assertEqual(full.get("brand"), None)
 
     def test_import(self) -> None:
         suffix = uuid4().hex[:8]

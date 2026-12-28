@@ -1,6 +1,6 @@
 from typing import Literal, NotRequired, Sequence, TypedDict
 
-from .base import Base, BaseDelta, BaseReference
+from .base import Base, BaseDelta, BaseReference, EmptyReference
 from .brand import Brand
 from .merchandise import Merchandise
 
@@ -26,8 +26,8 @@ class MerchandiseRuleDelta(BaseDelta):
     priority: NotRequired[int]
     target: NotRequired[MerchandiseRuleTargetT]
     pattern: NotRequired[str]
-    group_: NotRequired[BaseReference]
-    brand: NotRequired[BaseReference]
+    group_: NotRequired[BaseReference | EmptyReference]
+    brand: NotRequired[BaseReference | EmptyReference]
     categories: NotRequired[Sequence[BaseReference]]
 
 class MerchandiseRulePayload(BaseDelta):

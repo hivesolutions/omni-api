@@ -74,6 +74,12 @@ class MerchandiseTest(TestCase):
         self.assertEqual(result, {})
         self.assertEqual(kwargs, dict(data_j=payload))
 
+        payload = {"transactional_merchandise": {"brand": {"object_id": ""}}}
+        self.api.update_merchandise(1, payload)
+
+        _method, _url, kwargs = self.api.requests[1]
+        self.assertEqual(kwargs, dict(data_j=payload))
+
     def test_update_merchandise_response(self) -> None:
         api = build_api()
         api.session_id = "session"
@@ -218,6 +224,14 @@ class MerchandiseLiveTest(TestCase):
         self.api.update_merchandise(product["object_id"], payload)
         full = self.api.get_merchandise(product["object_id"])
         self.assertEqual((full.get("brand") or {}).get("object_id"), brand_id)
+
+        removal: MerchandisePayload = {
+            "transactional_merchandise": {"brand": {"object_id": ""}}
+        }
+        self.api.update_merchandise(product["object_id"], removal)
+        full = self.api.get_merchandise(product["object_id"])
+        self.assertEqual(full.get("brand"), None)
+        self.api.update_merchandise(product["object_id"], payload)
 
         invalid: list[MerchandiseGroup] = [
             {"object_id": product["object_id"], "brand": None},

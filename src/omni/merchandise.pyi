@@ -1,6 +1,6 @@
 from typing import Literal, NotRequired, Sequence, TypedDict
 
-from .base import BaseDelta, BaseReference, Result
+from .base import BaseDelta, BaseReference, EmptyReference, Result
 from .brand import Brand
 from .named import Named, NamedDelta
 
@@ -52,7 +52,7 @@ class TransactionalMerchandiseDelta(MerchandiseDelta):
     sellable: NotRequired[SellableT]
     stockable: NotRequired[StockableT]
     vat_class: NotRequired[BaseReference]
-    brand: NotRequired[BaseReference]
+    brand: NotRequired[BaseReference | EmptyReference]
 
 class StoreMerchandise(TransactionalMerchandise):
     retail_price: float | None
