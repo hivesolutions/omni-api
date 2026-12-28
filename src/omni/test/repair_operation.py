@@ -144,9 +144,10 @@ class RepairOperationLiveTest(TestCase):
 
     def test_update(self) -> None:
         customers = self.api.list_persons(number_records=1)
+        suppliers = self.api.list_companies(number_records=1)
         sales = self.api.list_sales(number_records=1)
-        if not customers or not sales:
-            self.skipTest("no customer or sale available")
+        if not customers or not suppliers or not sales:
+            self.skipTest("no customer, supplier or sale available")
         product = [
             value
             for value in self.api.list_store_merchandise(number_records=10)
@@ -159,6 +160,7 @@ class RepairOperationLiveTest(TestCase):
                 "repair_type": RepairType.QUOTATION,
                 "customer": {"object_id": customers[0]["object_id"]},
                 "item_reference": "SN-UPDATE",
+                "supplier": {"object_id": suppliers[0]["object_id"]},
                 "merchandise": {"object_id": product["object_id"]},
                 "sale_transaction": {"object_id": sales[0]["object_id"]},
             }
@@ -173,10 +175,19 @@ class RepairOperationLiveTest(TestCase):
             sales[0]["object_id"],
         )
 
+        # the supplier is not part of the repair operation that is
+        # returned, so it's verified through the filter of the list
+        filters = ["supplier:equals:%d" % suppliers[0]["object_id"]]
+        operations = self.api.list_repair_operations(object={"find_d": filters})
+        self.assertEqual(
+            object_id in [value["object_id"] for value in operations], True
+        )
+
         removal: RepairOperationPayload = {
             "repair_operation": {
                 "title": "Update repair",
                 "repair_type": RepairType.QUOTATION,
+                "supplier": {"object_id": ""},
                 "merchandise": {"object_id": ""},
                 "sale_transaction": {"object_id": ""},
             }
@@ -187,6 +198,10 @@ class RepairOperationLiveTest(TestCase):
         self.assertEqual(full.get("merchandise"), None)
         self.assertEqual("sale_transaction" in full, True)
         self.assertEqual(full.get("sale_transaction"), None)
+        operations = self.api.list_repair_operations(object={"find_d": filters})
+        self.assertEqual(
+            object_id in [value["object_id"] for value in operations], False
+        )
 
     def test_lifecycle(self) -> None:
         customers = self.api.list_persons(number_records=1)
